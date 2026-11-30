@@ -57,7 +57,7 @@ export async function compressPdf(
   progress: Progress,
   signal: AbortSignal,
 ): Promise<PdfResult> {
-  const base = new URL(`${import.meta.env.BASE_URL}vendor/`, document.baseURI).href
+  const base = '/vendor/'
   progress(4, 'Opening your PDF locally...')
   const lib: typeof import('pdf-lib') = await import(/* @vite-ignore */ `${base}pdf-lib.mjs`)
   const bytes = new Uint8Array(await file.arrayBuffer())

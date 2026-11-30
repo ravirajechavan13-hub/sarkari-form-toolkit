@@ -5,7 +5,7 @@ export type JpgPage = { number: number; blob: Blob; width: number; height: numbe
 type Progress = (percent: number, label: string) => void
 
 const MB = 1024 * 1024
-const vendor = () => new URL(`${import.meta.env.BASE_URL}vendor/`, document.baseURI).href
+const vendor = () => '/vendor/'
 
 export function validatePhotoList(files: File[]) {
   if (!files.length) throw new Error('Please add at least one photo.')
